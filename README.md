@@ -1,35 +1,33 @@
-# My Site
+# Joni Haarala — Cloud Security & DevOps Engineer | Full Stack Developer
 
-Personal portfolio website for presenting my background, skills, and selected work.
+I am an ICT Web Developer graduate with a background in construction and industrial production. I bring a practical engineering mindset to software and cloud work, with a focus on reliability, security, and solving real-world problems.
 
-## Overview
+I am currently looking for opportunities in Cloud Engineering, DevOps, Platform Engineering, Cloud Security, or Full Stack Development. I am open to remote and hybrid roles in Finland and across Europe.
 
-This project is a static portfolio site built with HTML, CSS, and JavaScript. It highlights my profile as a Cloud/DevOps Engineer and Full Stack Developer, showcasing real projects, certifications, education, and experience.
+## Portfolio and contact
 
-## Live Site
+- **Portfolio:** [johadv.github.io](https://johadv.github.io/)
+- **GitHub:** [github.com/johadv](https://github.com/johadv)
+- **LinkedIn:** [linkedin.com/in/johadv](https://linkedin.com/in/johadv)
+- **CV:** [English](assets/Joni_Haarala_CV_EN.pdf) · [Suomi](assets/Joni_Haarala_CV_FI.pdf)
 
-- Portfolio: [https://johadv.github.io/](https://johadv.github.io/)
+## Selected work
 
-## Project Highlights
+- **Property Budget App** — Cross-platform property management application built with Flutter, a Node.js/Express API, PostgreSQL/TimescaleDB, and AWS infrastructure provisioned with Terraform. [Read the case study](property-app.html).
+- **Lupausvahti** — Political transparency platform connecting election promises with parliamentary records. It includes human-reviewed source workflows and an experimental RAG assistant.
+- **FileConPro** — Published bilingual document conversion service built with Next.js and TypeScript, using Prisma and Supabase PostgreSQL. [Visit the application](https://fileconpro.xyz/).
+- **Open-source SDK work** — Internship work with i4ware Software involving PHP/Python SDKs, OpenAI API integration, and Agile collaboration. [i4ware Software](https://i4ware.fi/).
 
-- Personal portfolio homepage
-- Real project case studies (Property Budget App, i4ware SDK, FileConPro)
-- Certifications grouped by category (Cloud & Infrastructure, Security)
-- Education and experience sections
-- Contact section for reaching out
+## Skills and development
 
-## Main Sections
+Cloud and infrastructure: AWS, Azure, Terraform, Linux, Docker, Kubernetes, CI/CD.
 
-- Home
-- About
-- Projects / Apps
-- Certifications
-- Education
-- Experience
-- Contact
+Application development: TypeScript, JavaScript, React, Next.js, Node.js, Flutter, PostgreSQL, Supabase, REST APIs.
 
-## Tech Stack
+AI integration: OpenAI API, LLM integration, and Retrieval-Augmented Generation (RAG).
 
-- HTML
-- CSS
-- JavaScript
+Completed Google Professional Certificates in Cybersecurity and IT Support. Additional Linux Foundation training in DevOps & SRE, OpenTelemetry, and OpenFeature.
+
+## About this repository
+
+This is a static portfolio built with HTML, CSS, and vanilla JavaScript and published with GitHub Pages. The GitHub Actions workflow checks required site files and deploys a curated artifact from `main`; it does not publish the Markdown profile or repository notes.

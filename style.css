@@ -883,8 +883,37 @@ body.dark .accordion-content {
 }
 
 /* === ABOUT === */
-#about p {
-  margin-top: 2.5rem;
+#about > h3 {
+  margin: 2.25rem 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(0, 123, 255, 0.25);
+  color: #007bff;
+}
+
+#about > h3:first-of-type {
+  margin-top: 1.25rem;
+}
+
+body.dark #about > h3 {
+  color: #ff0199;
+  border-bottom-color: rgba(255, 1, 153, 0.3);
+}
+
+#about > p {
+  max-width: 78ch;
+  margin: 0 0 1rem;
+  line-height: 1.7;
+}
+
+#about > ul {
+  max-width: 82ch;
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+#about > ul li {
+  margin-bottom: 0.55rem;
+  line-height: 1.6;
 }
 
 /* === CONTACT === */

@@ -11,7 +11,7 @@
   <meta property="og:description" content="Portfolio site showcasing background, skills, and selected full stack development work.">
   <meta property="og:url" content="https://johadv.github.io/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=9">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Open+Sans&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -21,7 +21,7 @@
       <i class="fas fa-user"></i>
     </div>
     <h1>Joni Haarala</h1>
-    <p>Cloud Security &amp; DevOps Engineer<br>Full Stack Developer</p>
+    <p>Cloud &amp; DevOps Engineer<br>Full Stack Developer</p>
     <ul class="nav-links">
       <li><a href="#home" class="scroll-link active" data-letter="H">Home</a></li>
       <li><a href="#about" class="scroll-link" data-letter="A">About</a></li>
@@ -29,6 +29,7 @@
       <li><a href="#certifications" class="scroll-link" data-letter="C">Certifications</a></li>
       <li><a href="#education" class="scroll-link" data-letter="E">Education</a></li>
       <li><a href="#experience" class="scroll-link" data-letter="E">Experience</a></li>
+      <li><a href="terminal.html" class="terminal-nav-link" data-letter="T" title="jerm"><i class="fas fa-terminal" aria-hidden="true"></i><span>jerm</span></a></li>
       <li><a href="#contact" class="scroll-link" data-letter="C">Contact</a></li>
     </ul>
 
@@ -48,7 +49,7 @@
     <div class="hero-container">
       <div id="hero-text-1" class="hero-swap active">
         <h1>Hi, I'm Joni</h1>
-        <p>Cloud Security & DevOps Engineer</p>
+        <p>Cloud &amp; DevOps Engineer<br>Full Stack Developer</p>
         <p>ICT Web Developer graduate seeking Cloud/DevOps or Full Stack opportunities.</p>
         <div class="hero-cv-buttons" style="display: flex; gap: 15px; margin-top: 15px;">
           <a href="./assets/Joni_Haarala_CV_FI.pdf" download="Joni_Haarala_CV_FI.pdf" class="hero-button"><span>CV (Suomi)</span><i class="fa-solid fa-download"></i></a>
@@ -190,33 +191,45 @@
       <div id="skills-tab" class="tab-content active">
         <div class="skills-table">
           <div class="skill-category">
-            <h3>Frontend</h3>
+            <h3>Cloud &amp; Infrastructure</h3>
             <div class="skill-tags">
-              <span class="skill-tag">React</span><span class="skill-tag">Next.js</span><span class="skill-tag">TypeScript</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">Flutter</span>
+              <span class="skill-tag skill-tag-text">AWS</span><span class="skill-tag skill-tag-text">Azure</span><span class="skill-tag skill-tag-text">Terraform</span><span class="skill-tag skill-tag-text">Linux</span><span class="skill-tag skill-tag-text">Docker</span><span class="skill-tag skill-tag-text">Kubernetes</span>
             </div>
           </div>
           <div class="skill-category">
-            <h3>Backend & Cloud</h3>
+            <h3>CI/CD &amp; Automation</h3>
             <div class="skill-tags">
-              <span class="skill-tag">Node.js</span><span class="skill-tag">Python</span><span class="skill-tag">PHP</span><span class="skill-tag">Laravel</span><span class="skill-tag">FastAPI</span><span class="skill-tag">AWS</span><span class="skill-tag">Azure</span><span class="skill-tag">Terraform</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">GitHub Actions</span>
+              <span class="skill-tag skill-tag-text">CI/CD</span><span class="skill-tag skill-tag-text">GitHub Actions</span><span class="skill-tag skill-tag-text">Git</span><span class="skill-tag skill-tag-text">Infrastructure as Code</span>
             </div>
           </div>
           <div class="skill-category">
-            <h3>Database & ORM</h3>
+            <h3>Application Development</h3>
             <div class="skill-tags">
-              <span class="skill-tag">PostgreSQL</span><span class="skill-tag">Supabase</span><span class="skill-tag">Prisma</span><span class="skill-tag">Drizzle</span><span class="skill-tag">MongoDB</span>
+              <span class="skill-tag skill-tag-text">TypeScript</span><span class="skill-tag skill-tag-text">JavaScript</span><span class="skill-tag skill-tag-text">React</span><span class="skill-tag skill-tag-text">Next.js</span><span class="skill-tag skill-tag-text">Tailwind CSS</span><span class="skill-tag skill-tag-text">Flutter</span>
             </div>
           </div>
           <div class="skill-category">
-            <h3>Integrations & APIs</h3>
+            <h3>Backend &amp; APIs</h3>
             <div class="skill-tags">
-              <span class="skill-tag">OpenAI APIs</span><span class="skill-tag">Stripe</span><span class="skill-tag">Twilio</span>
+              <span class="skill-tag skill-tag-text">Node.js</span><span class="skill-tag skill-tag-text">Python</span><span class="skill-tag skill-tag-text">PHP</span><span class="skill-tag skill-tag-text">Laravel</span><span class="skill-tag skill-tag-text">FastAPI</span><span class="skill-tag skill-tag-text">REST APIs</span><span class="skill-tag skill-tag-text">WebSockets</span>
             </div>
           </div>
           <div class="skill-category">
-            <h3>Security & Testing</h3>
+            <h3>Data &amp; Storage</h3>
             <div class="skill-tags">
-              <span class="skill-tag">Cypress</span><span class="skill-tag">Jest</span><span class="skill-tag">SIEM (Chronicle)</span><span class="skill-tag">Network Security</span><span class="skill-tag">Linux</span><span class="skill-tag">Git</span>
+              <span class="skill-tag skill-tag-text">PostgreSQL</span><span class="skill-tag skill-tag-text">Supabase</span><span class="skill-tag skill-tag-text">Prisma</span><span class="skill-tag skill-tag-text">Drizzle</span><span class="skill-tag skill-tag-text">MongoDB</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3>AI &amp; Integrations</h3>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag-text">OpenAI API</span><span class="skill-tag skill-tag-text">LLM Integration</span><span class="skill-tag skill-tag-text">RAG</span><span class="skill-tag skill-tag-text">Stripe</span><span class="skill-tag skill-tag-text">Twilio</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3>Security &amp; Testing</h3>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag-text">Cloud Security</span><span class="skill-tag skill-tag-text">IAM</span><span class="skill-tag skill-tag-text">RBAC</span><span class="skill-tag skill-tag-text">Network Security</span><span class="skill-tag skill-tag-text">SIEM (Chronicle)</span><span class="skill-tag skill-tag-text">Cypress</span><span class="skill-tag skill-tag-text">Jest</span>
             </div>
           </div>
         </div>

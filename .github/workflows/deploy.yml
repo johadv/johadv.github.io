@@ -25,8 +25,10 @@ jobs:
           set -eu
           test -s index.html
           test -s property-app.html
+          test -s terminal.html
           test -s style.css
           test -s index.js
+          test -s terminal.js
           test -s assets/favicon.svg
           test -s assets/Joni_Haarala_CV_EN.pdf
           test -s assets/Joni_Haarala_CV_FI.pdf
@@ -35,7 +37,7 @@ jobs:
           test -s assets/property-app/screen-pay.png
 
           mkdir -p _site/assets
-          cp index.html property-app.html style.css index.js _site/
+          cp index.html property-app.html terminal.html style.css index.js terminal.js _site/
           cp -R assets/. _site/assets/
 
       - name: Upload Pages artifact

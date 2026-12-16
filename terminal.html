@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Joni Haarala's background, skills, projects, and contact details through an interactive portfolio terminal.">
+  <title>jerm | Joni Haarala</title>
+  <link rel="canonical" href="https://johadv.github.io/terminal.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Open+Sans&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="terminal-body">
+  <aside class="left-sidebar">
+    <div class="profile-placeholder"><i class="fas fa-user" aria-hidden="true"></i></div>
+    <h1>Joni Haarala</h1>
+    <p>Cloud &amp; DevOps Engineer<br>Full Stack Developer</p>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#certifications">Certifications</a></li>
+      <li><a href="index.html#education">Education</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="terminal.html" class="active terminal-nav-link" aria-current="page" title="jerm"><i class="fas fa-terminal" aria-hidden="true"></i><span>jerm</span></a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+
+    <div class="social-links-icons">
+      <a href="https://github.com/johadv" target="_blank" rel="noopener noreferrer" class="icon-github" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      <a href="https://linkedin.com/in/johadv" target="_blank" rel="noopener noreferrer" class="icon-linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+      <a href="mailto:jiihoo86@yahoo.com" class="icon-email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </div>
+
+    <button id="toggle-theme" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+      <span>Dark</span>
+    </button>
+  </aside>
+
+  <main class="terminal-page">
+    <header class="terminal-page-heading">
+      <p class="terminal-eyebrow">Interactive portfolio</p>
+      <h2 class="terminal-page-title" aria-label="jerm"><i class="fas fa-terminal" aria-hidden="true"></i><span>jerm</span></h2>
+      <p>Explore my background and work with a few simple commands.</p>
+    </header>
+
+    <section class="terminal-window" aria-label="Interactive portfolio terminal">
+      <div class="terminal-window-bar" aria-hidden="true">
+        <span class="terminal-window-dot dot-red"></span>
+        <span class="terminal-window-dot dot-yellow"></span>
+        <span class="terminal-window-dot dot-green"></span>
+        <span class="terminal-window-title">joni@portfolio: ~</span>
+      </div>
+
+      <div id="terminal-output" class="terminal-output" aria-live="polite" aria-relevant="additions text">
+        <p class="terminal-welcome">Welcome to my portfolio.</p>
+        <p class="terminal-muted">Type <code>help</code> to explore.</p>
+      </div>
+
+      <form id="terminal-form" class="terminal-form" autocomplete="off">
+        <label class="terminal-prompt" for="terminal-input">joni@portfolio:~$</label>
+        <input id="terminal-input" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Enter a portfolio command" autofocus>
+      </form>
+    </section>
+
+    <nav class="terminal-shortcuts" aria-label="Suggested commands">
+      <span>Try:</span>
+      <button type="button" data-terminal-command="help">help</button>
+      <button type="button" data-terminal-command="skills">skills</button>
+      <button type="button" data-terminal-command="projects">projects</button>
+      <button type="button" data-terminal-command="exp">exp</button>
+    </nav>
+
+    <p class="terminal-footnote">This is a portfolio interface. Commands display public profile information and do not run on a computer shell.</p>
+  </main>
+
+  <script src="index.js"></script>
+  <script src="terminal.js?v=2"></script>
+</body>
+</html>

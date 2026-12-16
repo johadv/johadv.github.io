@@ -5,7 +5,13 @@ function toggleTheme() {
   const icon = themeBtn.querySelector("i");
   const text = themeBtn.querySelector("span");
 
+  body.classList.add("theme-switching");
   body.classList.toggle("dark");
+
+  window.clearTimeout(window.themeSwitchTimeout);
+  window.themeSwitchTimeout = window.setTimeout(() => {
+    body.classList.remove("theme-switching");
+  }, 140);
 
   if (body.classList.contains("dark")) {
     icon.className = "fas fa-sun";

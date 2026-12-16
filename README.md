@@ -1,4 +1,4 @@
-# Joni Haarala — Cloud Security & DevOps Engineer | Full Stack Developer
+# Joni Haarala — Cloud & DevOps Engineer | Full Stack Developer
 
 I am an ICT Web Developer graduate with a background in construction and industrial production. I bring a practical engineering mindset to software and cloud work, with a focus on reliability, security, and solving real-world problems.
 
@@ -30,4 +30,4 @@ Completed Google Professional Certificates in Cybersecurity and IT Support. Addi
 
 ## About this repository
 
-This is a static portfolio built with HTML, CSS, and vanilla JavaScript and published with GitHub Pages. The GitHub Actions workflow checks required site files and deploys a curated artifact from `main`; it does not publish the Markdown profile or repository notes.
+This is a static portfolio built with HTML, CSS, and vanilla JavaScript and published with GitHub Pages. The interactive terminal is a safe, browser-side command interface; it does not execute operating-system commands. The GitHub Actions workflow checks required site files and deploys a curated artifact from `main`; it does not publish the Markdown profile or repository notes.

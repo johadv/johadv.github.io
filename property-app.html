@@ -7,7 +7,7 @@
   <meta name="description" content="Case study: a rental management app built with Flutter, Node.js/Express, PostgreSQL/TimescaleDB, and AWS infrastructure provisioned with Terraform.">
   <link rel="canonical" href="https://johadv.github.io/property-app.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=9">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Open+Sans&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -25,9 +25,9 @@
       background: rgba(0, 123, 255, 0.06);
     }
     body.dark .stack-pill {
-      border-color: rgba(255, 1, 153, 0.35);
-      color: #ff0199;
-      background: rgba(255, 1, 153, 0.08);
+      border-color: rgba(79, 127, 229, 0.35);
+      color: #4f7fe5;
+      background: rgba(79, 127, 229, 0.08);
     }
 
     /* Screens */
@@ -72,7 +72,7 @@
       background: #fff;
       border: 1px solid rgba(0,0,0,0.08);
     }
-    body.dark .device.browser { background: #000028; border-color: rgba(255,255,255,0.12); }
+    body.dark .device.browser { background: #14171d; border-color: rgba(255,255,255,0.12); }
     .browser-chrome {
       height: 30px;
       background: #eef1f6;
@@ -83,7 +83,7 @@
       gap: 6px;
       border-radius: 12px 12px 0 0;
     }
-    body.dark .browser-chrome { background: #0d0045; border-color: rgba(255,255,255,0.1); }
+    body.dark .browser-chrome { background: #1d222b; border-color: rgba(255,255,255,0.1); }
     .chrome-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,0.2); }
     body.dark .chrome-dot { background: rgba(255,255,255,0.25); }
     .browser .device-screen { border-radius: 0 0 12px 12px; }
@@ -109,7 +109,7 @@
     }
     body.dark .fact-box { border-color: rgba(255,255,255,0.12); }
     .fact-box .num { font-weight: 700; font-size: 1.6rem; color: #007bff; margin-bottom: 4px; }
-    body.dark .fact-box .num { color: #ff0199; }
+    body.dark .fact-box .num { color: #4f7fe5; }
     .fact-box .lbl { font-size: 0.82rem; opacity: 0.75; line-height: 1.4; }
 
     @media (max-width: 700px) {
@@ -128,10 +128,13 @@
     .arch-row.c4 { grid-template-columns: repeat(4, 1fr); }
 
     .arch-node {
+      position: relative;
       border-radius: 10px;
       padding: 13px 15px;
       border: 1px solid rgba(0,0,0,0.08);
       background: rgba(0,0,0,0.015);
+      cursor: help;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     body.dark .arch-node { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
     .arch-node.client { border-color: rgba(0,123,255,0.3); background: rgba(0,123,255,0.05); }
@@ -144,7 +147,46 @@
     body.dark .arch-node.infra { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.06); }
 
     .arch-node h4 { font-size: 0.86rem; margin: 0 0 4px; font-weight: 600; }
-    .arch-node p { font-size: 0.76rem; opacity: 0.75; margin: 0; line-height: 1.4; }
+    .arch-node p {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 30;
+      width: min(320px, calc(100vw - 3rem));
+      padding: 12px 14px;
+      margin: 0;
+      border: 1px solid #d5dbe5;
+      border-radius: 8px;
+      background: #fff;
+      color: #2c3e50;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      pointer-events: none;
+    }
+    body.dark .arch-node p {
+      border-color: #3a4250;
+      background: #171b23;
+      color: #e2e6ee;
+    }
+    .arch-node:hover,
+    .arch-node:focus-visible {
+      z-index: 20;
+      outline: 2px solid #4f7fe5;
+      outline-offset: 2px;
+    }
+    .arch-node:hover p,
+    .arch-node:focus-visible p {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .arch-row.c3 > .arch-node:last-child p,
+    .arch-row.c4 > .arch-node:last-child p { left: auto; right: 0; }
     .arch-node .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
     .arch-node .tags span {
       font-size: 0.68rem;
@@ -166,6 +208,19 @@
 
     @media (max-width: 700px) {
       .arch-row.c3, .arch-row.c4 { grid-template-columns: 1fr; }
+      .arch-node p {
+        position: static;
+        width: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        opacity: 0.75;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
     }
 
     .back-link { margin-top: 3rem; display: inline-block; }
@@ -177,7 +232,7 @@
       <i class="fas fa-user"></i>
     </div>
     <h1>Joni Haarala</h1>
-    <p>Cloud/DevOps Engineer<br>Full Stack Developer</p>
+    <p>Cloud &amp; DevOps Engineer<br>Full Stack Developer</p>
     <ul class="nav-links">
       <li><a href="index.html#home">Home</a></li>
       <li><a href="index.html#about">About</a></li>
@@ -185,6 +240,7 @@
       <li><a href="index.html#certifications">Certifications</a></li>
       <li><a href="index.html#education">Education</a></li>
       <li><a href="index.html#experience" class="active">Experience</a></li>
+      <li><a href="terminal.html" class="terminal-nav-link" title="jerm"><i class="fas fa-terminal" aria-hidden="true"></i><span>jerm</span></a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
 
@@ -238,6 +294,7 @@
 
     <h3 style="margin-top:2.5rem;">System architecture</h3>
     <p style="opacity:0.75; font-size:0.92rem; max-width:70ch;">How the Flutter client talks to the backend, where each piece of data comes to rest, and how Terraform provisions the AWS infrastructure everything above runs on.</p>
+    <p class="arch-hint">Hover over or focus a component to read its details.</p>
 
     <div class="arch-legend">
       <span><span class="dot" style="background:#007bff"></span>Client</span>
@@ -249,17 +306,17 @@
     <div class="arch-tier">
       <p class="arch-tier-label">Client — Flutter (Android · iOS · Web)</p>
       <div class="arch-row c3">
-        <div class="arch-node client">
+        <div class="arch-node client" tabindex="0">
           <h4>📱 App shell</h4>
           <p>Screens + services calling the API over HTTPS with a JWT bearer token on every request.</p>
           <div class="tags"><span>http</span><span>REST + JSON</span></div>
         </div>
-        <div class="arch-node client">
+        <div class="arch-node client" tabindex="0">
           <h4>🔐 Local auth state</h4>
           <p>JWT in Keychain/Keystore (native) or SharedPreferences (web).</p>
           <div class="tags"><span>secure_storage</span></div>
         </div>
-        <div class="arch-node client">
+        <div class="arch-node client" tabindex="0">
           <h4>💾 Offline cache</h4>
           <p>Last-known property list cached locally so the app stays useful offline.</p>
           <div class="tags"><span>Hive</span></div>
@@ -272,10 +329,10 @@
     <div class="arch-tier">
       <p class="arch-tier-label">Application — Node.js / Express on ECS Fargate</p>
       <div class="arch-row c4">
-        <div class="arch-node api"><h4>⚖️ Load balancer</h4><p>Terminates TLS, routes to a healthy task.</p><div class="tags"><span>ALB</span></div></div>
-        <div class="arch-node api"><h4>🧩 API containers ×2</h4><p>Stateless Express — auth, properties, payments, messaging, maintenance, admin.</p><div class="tags"><span>Fargate</span></div></div>
-        <div class="arch-node api"><h4>🔔 Background jobs</h4><p>Cron: rent reminders, overdue-rent checks, lease-end notices.</p><div class="tags"><span>node-cron</span></div></div>
-        <div class="arch-node api"><h4>🔗 Third parties</h4><p>Stripe, Firebase, OpenAI, AWS SES.</p><div class="tags"><span>webhooks</span></div></div>
+        <div class="arch-node api" tabindex="0"><h4>⚖️ Load balancer</h4><p>Terminates TLS, routes to a healthy task.</p><div class="tags"><span>ALB</span></div></div>
+        <div class="arch-node api" tabindex="0"><h4>🧩 API containers ×2</h4><p>Stateless Express — auth, properties, payments, messaging, maintenance, admin.</p><div class="tags"><span>Fargate</span></div></div>
+        <div class="arch-node api" tabindex="0"><h4>🔔 Background jobs</h4><p>Cron: rent reminders, overdue-rent checks, lease-end notices.</p><div class="tags"><span>node-cron</span></div></div>
+        <div class="arch-node api" tabindex="0"><h4>🔗 Third parties</h4><p>Stripe, Firebase, OpenAI, AWS SES.</p><div class="tags"><span>webhooks</span></div></div>
       </div>
     </div>
 
@@ -284,19 +341,19 @@
     <div class="arch-tier">
       <p class="arch-tier-label">Data at rest — private subnets only</p>
       <div class="arch-row c3">
-        <div class="arch-node data"><h4>🗄️ PostgreSQL + TimescaleDB</h4><p>Source of truth, plus a hypertable for meter readings.</p><div class="tags"><span>RDS</span></div></div>
-        <div class="arch-node data"><h4>⚡ Redis</h4><p>Shared rate-limit counters across both containers.</p><div class="tags"><span>ElastiCache</span></div></div>
-        <div class="arch-node data"><h4>📄 File storage</h4><p>Lease PDFs, photos, documents — encrypted at rest.</p><div class="tags"><span>S3</span></div></div>
+        <div class="arch-node data" tabindex="0"><h4>🗄️ PostgreSQL + TimescaleDB</h4><p>Source of truth, plus a hypertable for meter readings.</p><div class="tags"><span>RDS</span></div></div>
+        <div class="arch-node data" tabindex="0"><h4>⚡ Redis</h4><p>Shared rate-limit counters across both containers.</p><div class="tags"><span>ElastiCache</span></div></div>
+        <div class="arch-node data" tabindex="0"><h4>📄 File storage</h4><p>Lease PDFs, photos, documents — encrypted at rest.</p><div class="tags"><span>S3</span></div></div>
       </div>
     </div>
 
     <div class="arch-provision">
       <p class="arch-tier-label" style="color:#b45309;">Provisioned by — Terraform (AWS, eu-north-1)</p>
       <div class="arch-row c4">
-        <div class="arch-node infra"><h4>🌐 Network</h4><p>VPC, subnets, NAT gateway, security groups.</p></div>
-        <div class="arch-node infra"><h4>🔑 Secrets</h4><p>JWT, Stripe, OpenAI, SES, DB — Secrets Manager.</p></div>
-        <div class="arch-node infra"><h4>📦 Registry</h4><p>Backend image, tagged by git commit SHA.</p></div>
-        <div class="arch-node infra"><h4>🧾 State</h4><p>S3 + DynamoDB lock.</p></div>
+        <div class="arch-node infra" tabindex="0"><h4>🌐 Network</h4><p>VPC, subnets, NAT gateway, security groups.</p></div>
+        <div class="arch-node infra" tabindex="0"><h4>🔑 Secrets</h4><p>JWT, Stripe, OpenAI, SES, DB — Secrets Manager.</p></div>
+        <div class="arch-node infra" tabindex="0"><h4>📦 Registry</h4><p>Backend image, tagged by git commit SHA.</p></div>
+        <div class="arch-node infra" tabindex="0"><h4>🧾 State</h4><p>S3 + DynamoDB lock.</p></div>
       </div>
     </div>
 

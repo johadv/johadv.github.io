@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const skills = [
     { title: "Cloud & Infrastructure", items: ["AWS", "Azure", "Terraform", "Linux", "Docker", "Kubernetes"] },
-    { title: "CI/CD & Automation", items: ["CI/CD", "GitHub Actions", "Git", "Infrastructure as Code"] },
+    { title: "CI/CD & Automation", items: ["CI/CD", "GitHub Actions", "Jenkins", "Git", "Infrastructure as Code"] },
     { title: "Application Development", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Flutter"] },
     { title: "Backend & APIs", items: ["Node.js", "Python", "PHP", "Laravel", "FastAPI", "REST APIs", "WebSockets"] },
     { title: "Data & Storage", items: ["PostgreSQL", "Supabase", "Prisma", "Drizzle", "MongoDB"] },
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       input.value = button.dataset.terminalCommand;
       form.requestSubmit();
-      input.focus();
+      if (window.matchMedia("(pointer: fine)").matches) input.focus();
     });
   });
 

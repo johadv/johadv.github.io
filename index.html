@@ -11,7 +11,7 @@
   <meta property="og:description" content="Portfolio site showcasing background, skills, and selected full stack development work.">
   <meta property="og:url" content="https://johadv.github.io/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Open+Sans&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -22,7 +22,10 @@
     </div>
     <h1>Joni Haarala</h1>
     <p>Cloud &amp; DevOps Engineer<br>Full Stack Developer</p>
-    <ul class="nav-links">
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+      <i class="fas fa-bars" aria-hidden="true"></i><span>Menu</span>
+    </button>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="#home" class="scroll-link active" data-letter="H">Home</a></li>
       <li><a href="#about" class="scroll-link" data-letter="A">About</a></li>
       <li><a href="#projects" class="scroll-link" data-letter="P">Projects / Apps</a></li>
@@ -199,7 +202,7 @@
           <div class="skill-category">
             <h3>CI/CD &amp; Automation</h3>
             <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">CI/CD</span><span class="skill-tag skill-tag-text">GitHub Actions</span><span class="skill-tag skill-tag-text">Git</span><span class="skill-tag skill-tag-text">Infrastructure as Code</span>
+              <span class="skill-tag skill-tag-text">CI/CD</span><span class="skill-tag skill-tag-text">GitHub Actions</span><span class="skill-tag skill-tag-text">Jenkins</span><span class="skill-tag skill-tag-text">Git</span><span class="skill-tag skill-tag-text">Infrastructure as Code</span>
             </div>
           </div>
           <div class="skill-category">

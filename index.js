@@ -43,6 +43,43 @@ document.addEventListener("DOMContentLoaded", function () {
     text.textContent = "Light";
   }
 
+  // === Mobile navigation ===
+  const mobileNavToggle = document.querySelector(".mobile-nav-toggle");
+  const sidebar = mobileNavToggle?.closest(".left-sidebar");
+  const mobileNavIcon = mobileNavToggle?.querySelector("i");
+  const mobileNavText = mobileNavToggle?.querySelector("span");
+
+  function setMobileNavOpen(isOpen) {
+    if (!mobileNavToggle || !sidebar) return;
+    sidebar.classList.toggle("mobile-nav-open", isOpen);
+    mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+    mobileNavToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    if (mobileNavIcon) mobileNavIcon.className = isOpen ? "fas fa-times" : "fas fa-bars";
+    if (mobileNavText) mobileNavText.textContent = isOpen ? "Close" : "Menu";
+  }
+
+  if (mobileNavToggle && sidebar) {
+    mobileNavToggle.addEventListener("click", () => {
+      setMobileNavOpen(mobileNavToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    sidebar.querySelectorAll("#primary-navigation a").forEach((link) => {
+      link.addEventListener("click", () => setMobileNavOpen(false));
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!sidebar.contains(event.target)) setMobileNavOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMobileNavOpen(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) setMobileNavOpen(false);
+    });
+  }
+
   // === Split background text into words for proper distribution ===
   const backgroundText = document.querySelector('.background-text');
   if (backgroundText) {

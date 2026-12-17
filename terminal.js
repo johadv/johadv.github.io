@@ -285,7 +285,12 @@ document.addEventListener("DOMContentLoaded", () => {
         output.replaceChildren();
         break;
       default:
-        appendText(`${name}: command not found. Type 'help' to see available commands.`, "terminal-error");
+        appendText([
+          `[SIMULATED SECURITY ALERT] Nice try 😄`,
+          `Unknown command: ${name}`,
+          "This portfolio terminal is a simulation. No command was executed and no IP address was collected.",
+          "Type 'help' to see the available commands.",
+        ].join("\n"), "terminal-error");
     }
   }
 

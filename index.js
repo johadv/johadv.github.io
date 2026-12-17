@@ -84,19 +84,47 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // === Split background text into words for proper distribution ===
-  const backgroundText = document.querySelector('.background-text');
-  if (backgroundText) {
-    const textContent = backgroundText.textContent;
-    const words = textContent.split(' ');
-    backgroundText.innerHTML = words.map(word => `<span>${word}</span>`).join(' ');
-  }
+  // === Quiet hero command loop ===
+  const heroCommand = document.getElementById("hero-terminal-command");
+  if (heroCommand) {
+    const commands = [
+      "docker build -t portfolio .",
+      "kubectl apply -f deployment.yaml",
+      "aws sts get-caller-identity",
+      "gcloud container clusters list",
+      "terraform plan"
+    ];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const backgroundTextBottom = document.querySelector('.background-text-bottom');
-  if (backgroundTextBottom) {
-    const textContent = backgroundTextBottom.textContent;
-    const words = textContent.split(' ');
-    backgroundTextBottom.innerHTML = words.map(word => `<span>${word}</span>`).join(' ');
+    if (reduceMotion) {
+      heroCommand.textContent = commands[0];
+    } else {
+      let commandIndex = 0;
+      let characterIndex = 0;
+      let erasing = false;
+
+      const animateCommand = () => {
+        const command = commands[commandIndex];
+        heroCommand.textContent = command.slice(0, characterIndex);
+
+        if (!erasing && characterIndex < command.length) {
+          characterIndex += 1;
+          window.setTimeout(animateCommand, 66);
+        } else if (!erasing) {
+          erasing = true;
+          window.setTimeout(animateCommand, 1500);
+        } else if (characterIndex > 0) {
+          characterIndex -= 1;
+          window.setTimeout(animateCommand, 28);
+        } else {
+          erasing = false;
+          commandIndex = (commandIndex + 1) % commands.length;
+          window.setTimeout(animateCommand, 500);
+        }
+      };
+
+      animateCommand();
+    }
   }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

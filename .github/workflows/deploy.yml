@@ -33,6 +33,7 @@ jobs:
           test -s assets/favicon.svg
           test -s assets/Joni_Haarala_CV_EN.pdf
           test -s assets/Joni_Haarala_CV_FI.pdf
+          test -s assets/hero-tech-background.webp
           test -s assets/property-app/screen-profile.png
           test -s assets/property-app/screen-home.png
           test -s assets/property-app/screen-pay.png

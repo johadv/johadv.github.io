@@ -1377,6 +1377,8 @@ body.dark .footer {
   #home.content-section {
     align-items: stretch;
     width: 100%;
+    padding-right: 0;
+    padding-left: 0;
   }
 
   .hero-terminal {
@@ -1483,6 +1485,7 @@ body.dark .footer {
     width: 100%;
     max-width: 100%;
     padding-bottom: 4.7rem;
+    border-radius: 0;
   }
 
   .hero-swap {

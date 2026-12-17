@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ].join("\n"),
           "contact.txt": [
             "CONTACT",
-            "  Email:    jiihoo86@yahoo.com",
+            "  Email:    joni.haarala@protonmail.com",
             "  GitHub:   github.com/johadv",
             "  LinkedIn: linkedin.com/in/johadv",
           ].join("\n"),
@@ -229,12 +229,12 @@ document.addEventListener("DOMContentLoaded", () => {
       case "contact":
         appendText([
           "CONTACT",
-          "  Email:    jiihoo86@yahoo.com",
+          "  Email:    joni.haarala@protonmail.com",
           "  GitHub:   github.com/johadv",
           "  LinkedIn: linkedin.com/in/johadv",
         ].join("\n"));
         appendLinks([
-          { label: "Send email", href: "mailto:jiihoo86@yahoo.com" },
+          { label: "Send email", href: "mailto:joni.haarala@protonmail.com" },
           { label: "GitHub", href: "https://github.com/johadv", external: true },
           { label: "LinkedIn", href: "https://linkedin.com/in/johadv", external: true },
         ]);

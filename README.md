@@ -20,7 +20,7 @@ I am currently looking for opportunities in Cloud Engineering, DevOps, Platform 
 
 ## Skills and development
 
-Cloud and infrastructure: AWS, Azure, Terraform, Linux, Docker, Kubernetes, CI/CD.
+Cloud and infrastructure: AWS, Azure, GCP, Terraform, Linux, Docker, Kubernetes, CI/CD.
 
 Application development: TypeScript, JavaScript, React, Next.js, Node.js, Flutter, PostgreSQL, Supabase, REST APIs.
 

@@ -1815,25 +1815,42 @@ body.dark .terminal-eyebrow {
 
   .mobile-nav-toggle {
     display: inline-flex;
-    min-height: 40px;
+    width: 42px;
+    height: 42px;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
     margin-left: 0.5rem;
-    padding: 0.45rem 0.7rem;
-    border: 1px solid rgba(0, 0, 0, 0.14);
-    border-radius: 8px;
-    background: transparent;
-    color: #2c3e50;
+    padding: 0;
+    border: 1px solid rgba(0, 123, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(0, 123, 255, 0.08);
+    color: #007bff;
     font: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: 1rem;
     cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
 
   body.dark .mobile-nav-toggle {
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #e2e6ee;
+    border-color: rgba(79, 127, 229, 0.32);
+    background: rgba(79, 127, 229, 0.14);
+    color: #9db9ff;
+  }
+
+  .mobile-nav-toggle:hover {
+    border-color: rgba(0, 123, 255, 0.5);
+    background: rgba(0, 123, 255, 0.14);
+    transform: translateY(-1px);
+  }
+
+  body.dark .mobile-nav-toggle:hover {
+    border-color: rgba(79, 127, 229, 0.58);
+    background: rgba(79, 127, 229, 0.22);
+  }
+
+  .mobile-nav-toggle:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
   }
 
   .left-sidebar #primary-navigation {

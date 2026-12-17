@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!form || !input || !output) return;
 
   const skills = [
-    { title: "Cloud & Infrastructure", items: ["AWS", "Azure", "Terraform", "Linux", "Docker", "Kubernetes"] },
+    { title: "Cloud & Infrastructure", items: ["AWS", "Azure", "GCP", "Terraform", "Linux", "Docker", "Kubernetes"] },
     { title: "CI/CD & Automation", items: ["CI/CD", "GitHub Actions", "Jenkins", "Git", "Infrastructure as Code"] },
     { title: "Application Development", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Flutter"] },
     { title: "Backend & APIs", items: ["Node.js", "Python", "PHP", "Laravel", "FastAPI", "REST APIs", "WebSockets"] },

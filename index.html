@@ -11,7 +11,7 @@
   <meta property="og:description" content="Portfolio site showcasing background, skills, and selected full stack development work.">
   <meta property="og:url" content="https://johadv.github.io/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=18">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Open+Sans&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -194,49 +194,30 @@
 
     <div class="tab-content-wrapper">
       <div id="skills-tab" class="tab-content active">
-        <div class="skills-table">
-          <div class="skill-category">
-            <h3>Cloud &amp; Infrastructure</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">AWS</span><span class="skill-tag skill-tag-text">Azure</span><span class="skill-tag skill-tag-text">GCP</span><span class="skill-tag skill-tag-text">Terraform</span><span class="skill-tag skill-tag-text">Linux</span><span class="skill-tag skill-tag-text">Docker</span><span class="skill-tag skill-tag-text">Kubernetes</span>
+        <div class="skills-network" id="skills-network">
+          <div class="skills-network-toolbar">
+            <p>Click or tap a skill to trace its connections across my work.</p>
+            <div class="skills-network-actions">
+              <button type="button" id="skills-auto-demo">Auto-demo</button>
+              <button type="button" id="skills-reset">Reset</button>
             </div>
           </div>
-          <div class="skill-category">
-            <h3>CI/CD &amp; Automation</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">CI/CD</span><span class="skill-tag skill-tag-text">GitHub Actions</span><span class="skill-tag skill-tag-text">Jenkins</span><span class="skill-tag skill-tag-text">Git</span><span class="skill-tag skill-tag-text">Infrastructure as Code</span>
+          <div class="skills-network-layout">
+            <div class="skills-network-visual">
+              <canvas id="skills-network-canvas" role="img" aria-label="Interactive network map of my skills"></canvas>
             </div>
+            <aside class="skills-network-info" aria-live="polite" aria-atomic="true">
+              <p class="skills-network-kicker">SKILL DETAILS</p>
+              <h3 id="skills-network-title">Skills network online</h3>
+              <p id="skills-network-status">Choose a node to explore related skills and relevant training.</p>
+              <div id="skills-network-related" class="skills-network-related"></div>
+              <div id="skills-network-certificates" class="skills-network-certificates"></div>
+            </aside>
           </div>
-          <div class="skill-category">
-            <h3>Application Development</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">TypeScript</span><span class="skill-tag skill-tag-text">JavaScript</span><span class="skill-tag skill-tag-text">React</span><span class="skill-tag skill-tag-text">Next.js</span><span class="skill-tag skill-tag-text">Tailwind CSS</span><span class="skill-tag skill-tag-text">Flutter</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Backend &amp; APIs</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">Node.js</span><span class="skill-tag skill-tag-text">Python</span><span class="skill-tag skill-tag-text">PHP</span><span class="skill-tag skill-tag-text">Laravel</span><span class="skill-tag skill-tag-text">FastAPI</span><span class="skill-tag skill-tag-text">REST APIs</span><span class="skill-tag skill-tag-text">WebSockets</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Data &amp; Storage</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">PostgreSQL</span><span class="skill-tag skill-tag-text">Supabase</span><span class="skill-tag skill-tag-text">Prisma</span><span class="skill-tag skill-tag-text">Drizzle</span><span class="skill-tag skill-tag-text">MongoDB</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>AI &amp; Integrations</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">OpenAI API</span><span class="skill-tag skill-tag-text">LLM Integration</span><span class="skill-tag skill-tag-text">RAG</span><span class="skill-tag skill-tag-text">Stripe</span><span class="skill-tag skill-tag-text">Twilio</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Security &amp; Testing</h3>
-            <div class="skill-tags">
-              <span class="skill-tag skill-tag-text">Cloud Security</span><span class="skill-tag skill-tag-text">IAM</span><span class="skill-tag skill-tag-text">RBAC</span><span class="skill-tag skill-tag-text">Network Security</span><span class="skill-tag skill-tag-text">SIEM (Chronicle)</span><span class="skill-tag skill-tag-text">Cypress</span><span class="skill-tag skill-tag-text">Jest</span>
-            </div>
-          </div>
+          <details class="skills-network-accessible">
+            <summary>Browse skills by category</summary>
+            <div id="skills-network-list" class="skills-network-list"></div>
+          </details>
         </div>
       </div>
 
@@ -299,5 +280,6 @@
   </button>
 
   <script src="index.js?v=3"></script>
+  <script src="skills-network.js?v=1"></script>
 </body>
 </html>
